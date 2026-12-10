@@ -1,0 +1,10 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+simulator/build/
+simulator/target/
+data/raw/
+my-run/
+*.pptx
+

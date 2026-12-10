@@ -1,0 +1,122 @@
+{
+  "schema_version": "simulation.v1",
+  "simulator_version": "cloudsim-plus-6.4.3",
+  "forecast_csv": "results/forecast.csv",
+  "step_seconds": 300.0,
+  "stress_multiplier": 4.0,
+  "tick_count": 52,
+  "weights": {
+    "energy": 0.450000,
+    "migration": 0.150000,
+    "sla_risk": 1.400000,
+    "utilization": 0.100000
+  },
+  "host_inventory": {
+    "host_count": 8,
+    "host_slots": 12,
+    "host_ram_mb": 6144,
+    "host_bw": 1200,
+    "host_storage_mb": 12000,
+    "logical_budgets_mips": [
+      1800.0,
+      2100.0,
+      2400.0,
+      2700.0,
+      1800.0,
+      2100.0,
+      2400.0,
+      2700.0
+    ],
+    "idle_watts": [
+      108.0,
+      118.0,
+      124.0,
+      135.0,
+      108.0,
+      118.0,
+      124.0,
+      135.0
+    ],
+    "max_watts": [
+      188.0,
+      208.0,
+      220.0,
+      240.0,
+      188.0,
+      208.0,
+      220.0,
+      240.0
+    ],
+    "sleep_watts": 12.0,
+    "migration_delay_sec": 15.0,
+    "migration_energy_kwh": 0.002000
+  },
+  "units": {
+    "modeled_energy_kwh": "kWh",
+    "sla_miss_rate_pct": "percent",
+    "logical_migrations": "count_not_live",
+    "overloaded_host_ticks": "host_tick_pairs",
+    "active_cpu_utilization_pct": "percent",
+    "active_host_share_pct": "percent",
+    "mean_response_sec": "seconds",
+    "on_time_throughput_per_hr": "jobs_per_hour"
+  },
+  "policies": [
+    {
+      "policy": "FIRST_FIT",
+      "modeled_energy_kwh": 3.917333,
+      "sla_miss_rate_pct": 27.764924,
+      "logical_migrations": 0,
+      "overloaded_host_ticks": 208,
+      "active_cpu_utilization_pct": 100.0,
+      "active_host_share_pct": 50.0,
+      "mean_response_sec": 222.616542,
+      "on_time_throughput_per_hr": 360.230769,
+      "submitted_positive_jobs": 2161,
+      "on_time_jobs": 1561,
+      "total_decision_rows": 2496
+    },
+    {
+      "policy": "MBFD",
+      "modeled_energy_kwh": 10.109201,
+      "sla_miss_rate_pct": 17.399352,
+      "logical_migrations": 1801,
+      "overloaded_host_ticks": 211,
+      "active_cpu_utilization_pct": 87.914485,
+      "active_host_share_pct": 93.269231,
+      "mean_response_sec": 149.501674,
+      "on_time_throughput_per_hr": 411.923077,
+      "submitted_positive_jobs": 2161,
+      "on_time_jobs": 1785,
+      "total_decision_rows": 2496
+    },
+    {
+      "policy": "PREDICTIVE",
+      "modeled_energy_kwh": 6.894285,
+      "sla_miss_rate_pct": 17.538177,
+      "logical_migrations": 370,
+      "overloaded_host_ticks": 252,
+      "active_cpu_utilization_pct": 90.968661,
+      "active_host_share_pct": 87.500000,
+      "mean_response_sec": 147.511055,
+      "on_time_throughput_per_hr": 411.230769,
+      "submitted_positive_jobs": 2161,
+      "on_time_jobs": 1782,
+      "total_decision_rows": 2496
+    },
+    {
+      "policy": "PREDICTIVE_PERSISTENCE",
+      "modeled_energy_kwh": 8.656339,
+      "sla_miss_rate_pct": 18.232300,
+      "logical_migrations": 1322,
+      "overloaded_host_ticks": 235,
+      "active_cpu_utilization_pct": 90.607869,
+      "active_host_share_pct": 85.336538,
+      "mean_response_sec": 157.657684,
+      "on_time_throughput_per_hr": 407.769231,
+      "submitted_positive_jobs": 2161,
+      "on_time_jobs": 1767,
+      "total_decision_rows": 2496
+    }
+  ]
+}

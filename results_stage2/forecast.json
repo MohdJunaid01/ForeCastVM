@@ -1,0 +1,415 @@
+{
+  "schema_version": "forecast.v1",
+  "stage": "stage2_frozen_unseen_date",
+  "input_csv": "data/planetlab_20110306.csv",
+  "input_sha256": "9810a8fbc7e17873d33c1d2585642de94ed4aa1a01d2fb0664a69824e77fa810",
+  "dataset_manifest": {
+    "dataset": "PlanetLab 20110306",
+    "source_repo": "https://github.com/Cloudslab/cloudsim",
+    "source_commit": "703cf19e37c3e588e2991e58fed5b583f51b4b43",
+    "trace_prefix": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/",
+    "cadence_seconds": 300,
+    "total_eligible_files": 898,
+    "selected_vm_count": 48,
+    "ticks_per_vm": 288,
+    "total_observations": 13824,
+    "selection_formula": "floor(i * total_files / 48) for i in 0..47",
+    "normalized_csv": "data/planetlab_20110306.csv",
+    "normalized_csv_sha256": "9810a8fbc7e17873d33c1d2585642de94ed4aa1a01d2fb0664a69824e77fa810",
+    "files": [
+      {
+        "vm_id": 0,
+        "filename": "146-179_surfsnel_dsl_internl_net_colostate_557",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/146-179_surfsnel_dsl_internl_net_colostate_557",
+        "sha256": "00f61e5e516244cd516359dbc871be6e75e34e85276b8513823a679a75af2db6",
+        "observations": 288
+      },
+      {
+        "vm_id": 1,
+        "filename": "adam_ee_ntu_edu_tw_root",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/adam_ee_ntu_edu_tw_root",
+        "sha256": "8909c42496dfef8dbb2b3202ffc52ca036b0e6eda5fc5c2c4bab98af8914356f",
+        "observations": 288
+      },
+      {
+        "vm_id": 2,
+        "filename": "cs-planetlab4_cs_surrey_sfu_ca_tsinghua_xyz",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/cs-planetlab4_cs_surrey_sfu_ca_tsinghua_xyz",
+        "sha256": "d14e3df91558c0116288302710a0da4de439fbf93696cda178f87d8ab66b0f2c",
+        "observations": 288
+      },
+      {
+        "vm_id": 3,
+        "filename": "evghu4_colbud_hu_uw_oneswarm",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/evghu4_colbud_hu_uw_oneswarm",
+        "sha256": "3f157faf4ffea76da7adff6ad2627e396f99d035090621b86bc572cd34c80d6a",
+        "observations": 288
+      },
+      {
+        "vm_id": 4,
+        "filename": "host3-plb_loria_fr_tsinghua_xyz",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/host3-plb_loria_fr_tsinghua_xyz",
+        "sha256": "2934f0a9e5b6aa0eb41240e2d82d5f801eca0adac7938a677d4087bc48db3c92",
+        "observations": 288
+      },
+      {
+        "vm_id": 5,
+        "filename": "kupl1_ittc_ku_edu_arizona_nest",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/kupl1_ittc_ku_edu_arizona_nest",
+        "sha256": "7cd3f8b2ce7f9d4db77cd5e742d4bd110e9218d8cace27378a2664ef5299b3da",
+        "observations": 288
+      },
+      {
+        "vm_id": 6,
+        "filename": "merkur_planetlab_haw-hamburg_de_irisaple_wup",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/merkur_planetlab_haw-hamburg_de_irisaple_wup",
+        "sha256": "e26b5ad84c19410b2f9bdf0884c487b8772d75d3e4ae7f88582bb42a10084590",
+        "observations": 288
+      },
+      {
+        "vm_id": 7,
+        "filename": "netapp7_cs_kookmin_ac_kr_princeton_codeen",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/netapp7_cs_kookmin_ac_kr_princeton_codeen",
+        "sha256": "6baf5f1ae9317512de23d413779c8133edcf7871c0a6708135f9c93e46b396af",
+        "observations": 288
+      },
+      {
+        "vm_id": 8,
+        "filename": "node1_planetlab_albany_edu_tsinghua_xyz",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/node1_planetlab_albany_edu_tsinghua_xyz",
+        "sha256": "d92d50b893042243257087da78bd7ffc1db6e73388dbfda8bc21e1730cbca4cb",
+        "observations": 288
+      },
+      {
+        "vm_id": 9,
+        "filename": "node2_planetlab_mathcs_emory_edu_tsinghua_xyz",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/node2_planetlab_mathcs_emory_edu_tsinghua_xyz",
+        "sha256": "48cc6baeb51b89314fe9459587861a4cd278b18b761f9909f9d6fbe6cb49e9c2",
+        "observations": 288
+      },
+      {
+        "vm_id": 10,
+        "filename": "osiris_planetlab_cs_umd_edu_upmc_ts",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/osiris_planetlab_cs_umd_edu_upmc_ts",
+        "sha256": "25c32eb1e528649b26217d3c9c4a3a36a68f4670e3b798148fff728446d72466",
+        "observations": 288
+      },
+      {
+        "vm_id": 11,
+        "filename": "pl1-higashi_ics_es_osaka-u_ac_jp_irisaple_wup",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/pl1-higashi_ics_es_osaka-u_ac_jp_irisaple_wup",
+        "sha256": "f387204e2f32c3ca0d2589f0cdb1e47cae1d0bd05fd57509097cabce252705ee",
+        "observations": 288
+      },
+      {
+        "vm_id": 12,
+        "filename": "pl1_grid_kiae_ru_tsinghua_xyz",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/pl1_grid_kiae_ru_tsinghua_xyz",
+        "sha256": "ec1a15c2259a4fea5d7cf8f2c37cb9edfec0bd015d5ff001303010b4d2cbd927",
+        "observations": 288
+      },
+      {
+        "vm_id": 13,
+        "filename": "pl1_ucs_indiana_edu_princeton_codeen",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/pl1_ucs_indiana_edu_princeton_codeen",
+        "sha256": "cdd4266583c20e63a22f3920c87956cb5e458fb7daf45dbfc1ba5cc23f3a8820",
+        "observations": 288
+      },
+      {
+        "vm_id": 14,
+        "filename": "pl2_grid_kiae_ru_uka_p2pns",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/pl2_grid_kiae_ru_uka_p2pns",
+        "sha256": "a912c5c5bd828bb1c2aa3def35c12ba254b0acfdedd56688f5195e1be008bdc0",
+        "observations": 288
+      },
+      {
+        "vm_id": 15,
+        "filename": "pl4_unm_edu_princeton_codeen",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/pl4_unm_edu_princeton_codeen",
+        "sha256": "29c997e5bfa687d885c4796486aa784a10dd573a5ba9b555df119d416b0e3d8d",
+        "observations": 288
+      },
+      {
+        "vm_id": 16,
+        "filename": "plane-lab-pb1_uni-paderborn_de_princeton_codeen",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/plane-lab-pb1_uni-paderborn_de_princeton_codeen",
+        "sha256": "06d38e4f280ac2bdde1a5689790bad118809636810cdbe9052ea8271108f9ff8",
+        "observations": 288
+      },
+      {
+        "vm_id": 17,
+        "filename": "planet1_att_nodes_planet-lab_org_uw_seattle",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planet1_att_nodes_planet-lab_org_uw_seattle",
+        "sha256": "03b226f4dcb6c975d3554119201f95de8154b4ab32cfec5765aef2098716bfa9",
+        "observations": 288
+      },
+      {
+        "vm_id": 18,
+        "filename": "planet1_pnl_nitech_ac_jp_ rnp_dcc_ufjf",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planet1_pnl_nitech_ac_jp_ rnp_dcc_ufjf",
+        "sha256": "49bb05d1262fc294e533def5415c6387a7baed4cc62306e59155ff165152dec8",
+        "observations": 288
+      },
+      {
+        "vm_id": 19,
+        "filename": "planet1_servers_ua_pt_uw_oneswarm",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planet1_servers_ua_pt_uw_oneswarm",
+        "sha256": "359078f6ac986ab954c5d03f0867f73829c74a8c394a9bd01ac2e6f345ad26bb",
+        "observations": 288
+      },
+      {
+        "vm_id": 20,
+        "filename": "planet2_pnl_nitech_ac_jp_root",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planet2_pnl_nitech_ac_jp_root",
+        "sha256": "d3e46fff0c2392ca12ae581fd5716c59b86271afa80b43af78dc9ce9f41a1f0d",
+        "observations": 288
+      },
+      {
+        "vm_id": 21,
+        "filename": "planet3_prakinf_tu-ilmenau_de_root",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planet3_prakinf_tu-ilmenau_de_root",
+        "sha256": "4b29f9c85ddf4b9fc33a9f934a5f964a0014fbe4539928939c86659c144fb1e9",
+        "observations": 288
+      },
+      {
+        "vm_id": 22,
+        "filename": "planetlab-01_bu_edu_irisaple_HEAP",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab-01_bu_edu_irisaple_HEAP",
+        "sha256": "e5af59277604e3e9a35f7ed2f29e952c6b715f90bb0875251b8bdb365fc7ab3b",
+        "observations": 288
+      },
+      {
+        "vm_id": 23,
+        "filename": "planetlab-05_cs_princeton_edu_princeton_comon",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab-05_cs_princeton_edu_princeton_comon",
+        "sha256": "74c55c3402ecb61ed69f0c7a71b4dbc59a712b0fc54ecd2dca028248436ece3e",
+        "observations": 288
+      },
+      {
+        "vm_id": 24,
+        "filename": "planetlab-1_cs_uic_edu_uw_oneswarm",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab-1_cs_uic_edu_uw_oneswarm",
+        "sha256": "0c9fd4541d92d453291af64470967adbf7372e4f39bd3bf1dbaa558544c015d1",
+        "observations": 288
+      },
+      {
+        "vm_id": 25,
+        "filename": "planetlab-1_tagus_ist_utl_pt_root",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab-1_tagus_ist_utl_pt_root",
+        "sha256": "dfe216d8780c7e9e4722234497550b9698298ba816d7af43c19887f959a63cd5",
+        "observations": 288
+      },
+      {
+        "vm_id": 26,
+        "filename": "planetlab-2_cs_uh_edu_uw_trs2",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab-2_cs_uh_edu_uw_trs2",
+        "sha256": "7d49df049be9ffc87e071e209f562ab68db4aaf37b5c0114b94f42fdb0b6cb62",
+        "observations": 288
+      },
+      {
+        "vm_id": 27,
+        "filename": "planetlab-2_sysu_edu_cn_ ucr_slice2",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab-2_sysu_edu_cn_ ucr_slice2",
+        "sha256": "05f611cf4b065151011a21f25c42423819caceb819b2126e68e2eb746ebba20f",
+        "observations": 288
+      },
+      {
+        "vm_id": 28,
+        "filename": "planetlab-node1_it-sudparis_eu_upmc_ts",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab-node1_it-sudparis_eu_upmc_ts",
+        "sha256": "1223ead38440a7e4120e3ffda33f2f23405e2de09ffc0da1a98adbda22d71aa9",
+        "observations": 288
+      },
+      {
+        "vm_id": 29,
+        "filename": "planetlab02_mpi-sws_mpg_de_arizona_stork_install",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab02_mpi-sws_mpg_de_arizona_stork_install",
+        "sha256": "2122b99eff7a4dc5f0ad67e341e2afe22a034d4978b06a84f5359e1b89e0a720",
+        "observations": 288
+      },
+      {
+        "vm_id": 30,
+        "filename": "planetlab0_otemachi_wide_ad_jp_irisaple_wup",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab0_otemachi_wide_ad_jp_irisaple_wup",
+        "sha256": "b4045610d4204be3cb93e6a370cd3e54f09e732d93b77a67b9ba580c4540cb7b",
+        "observations": 288
+      },
+      {
+        "vm_id": 31,
+        "filename": "planetlab1_byu_edu_uw_oneswarm",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab1_byu_edu_uw_oneswarm",
+        "sha256": "a81cf0436214d12db1eacafd67a0777b608060cb87882f3123510659b50f8752",
+        "observations": 288
+      },
+      {
+        "vm_id": 32,
+        "filename": "planetlab1_cs_otago_ac_nz_uka_p2pns",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab1_cs_otago_ac_nz_uka_p2pns",
+        "sha256": "e08789bac3c005e9a4734faecc501a44e695f44b5dc33c55a33b5d3200d7b74f",
+        "observations": 288
+      },
+      {
+        "vm_id": 33,
+        "filename": "planetlab1_cs_uml_edu_ rnp_dcc_ufjf",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab1_cs_uml_edu_ rnp_dcc_ufjf",
+        "sha256": "4a5f63771250b3e63e8bac401e0e486980c91e49de1d8c8d0bf7a94096848744",
+        "observations": 288
+      },
+      {
+        "vm_id": 34,
+        "filename": "planetlab1_eecs_wsu_edu_google_highground",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab1_eecs_wsu_edu_google_highground",
+        "sha256": "6ef87de96f030c9c89e7dd5e58d25f1fce22d8a2d489424250b338f1e163b990",
+        "observations": 288
+      },
+      {
+        "vm_id": 35,
+        "filename": "planetlab1_informatik_uni-erlangen_de_uw_seattle",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab1_informatik_uni-erlangen_de_uw_seattle",
+        "sha256": "162e64e1c1e5e0d0d430b1303fc04905251763fb050dd9b7dbe455d00efc1973",
+        "observations": 288
+      },
+      {
+        "vm_id": 36,
+        "filename": "planetlab1_scsr_nevada_edu_princeton_codeen",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab1_scsr_nevada_edu_princeton_codeen",
+        "sha256": "53cbb43407302d9f0f02bd73ec9d4666650089b47e1e8ac7cf0610b11022039c",
+        "observations": 288
+      },
+      {
+        "vm_id": 37,
+        "filename": "planetlab1_utep_edu_upmc_ts",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab1_utep_edu_upmc_ts",
+        "sha256": "fb11ff446b6baea0bbdb72e4439628b198fc388a83cf158948ebc506cebfa6f9",
+        "observations": 288
+      },
+      {
+        "vm_id": 38,
+        "filename": "planetlab2_bupt_edu_cn_uw_oneswarm",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab2_bupt_edu_cn_uw_oneswarm",
+        "sha256": "877e2c283aeae0a6ca1c97319fcf0a382ebdf21205417f0cf47c48a5b0f3a7d3",
+        "observations": 288
+      },
+      {
+        "vm_id": 39,
+        "filename": "planetlab2_cs_colorado_edu_ rnp_dcc_ufjf",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab2_cs_colorado_edu_ rnp_dcc_ufjf",
+        "sha256": "96816a286355e5d70ec1ec735bc2471a7c9579bbd926c3146e3f461bb1de0cdf",
+        "observations": 288
+      },
+      {
+        "vm_id": 40,
+        "filename": "planetlab2_csie_nuk_edu_tw_uw_trs2",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab2_csie_nuk_edu_tw_uw_trs2",
+        "sha256": "93baad08407dc6fd84815c9278bad68fd950d545d3ee0cf1e6020841d3f537f5",
+        "observations": 288
+      },
+      {
+        "vm_id": 41,
+        "filename": "planetlab2_fem_tu-ilmenau_de_nyu_d",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab2_fem_tu-ilmenau_de_nyu_d",
+        "sha256": "272a008499d59f8e162f6e689526afb9dd72c3afe53dae71c45fad1e919869c1",
+        "observations": 288
+      },
+      {
+        "vm_id": 42,
+        "filename": "planetlab2_jhu_edu_poly_cao",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab2_jhu_edu_poly_cao",
+        "sha256": "38b3cf222a17690046a6bd038a107de718706f0f1c35a45c1bceb656aa6d7d96",
+        "observations": 288
+      },
+      {
+        "vm_id": 43,
+        "filename": "planetlab_urv_net_utokyo_sora",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/planetlab_urv_net_utokyo_sora",
+        "sha256": "c99014c10d6089a67279418ee5ba01b36cfc9d6acac9ab1791cf617df39fd6c3",
+        "observations": 288
+      },
+      {
+        "vm_id": 44,
+        "filename": "ple1_dmcs_p_lodz_pl_irisaple_HEAP",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/ple1_dmcs_p_lodz_pl_irisaple_HEAP",
+        "sha256": "ef28a8787bb477916fab1eff00de5620378a8785fe35775e755ce6ae8566a7be",
+        "observations": 288
+      },
+      {
+        "vm_id": 45,
+        "filename": "plink_cs_uwaterloo_ca_princeton_codeen",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/plink_cs_uwaterloo_ca_princeton_codeen",
+        "sha256": "31db68a185bd3cb8cd2895ea87582c02f05fc577b14307f7a1791ee697ccf509",
+        "observations": 288
+      },
+      {
+        "vm_id": 46,
+        "filename": "righthand_eecs_harvard_edu_uw_oneswarm",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/righthand_eecs_harvard_edu_uw_oneswarm",
+        "sha256": "361888a8890d2973c029add97d9cb453114a5115219d59ad43909e5cddf4715c",
+        "observations": 288
+      },
+      {
+        "vm_id": 47,
+        "filename": "stella_planetlab_ntua_gr_root",
+        "repo_path": "modules/cloudsim-examples/src/main/resources/workload/planetlab/20110306/stella_planetlab_ntua_gr_root",
+        "sha256": "71a6e86f0a0931aad65b89bc395f8b7a45d58df579a85f5f7fbcb1aec65e7a14",
+        "observations": 288
+      }
+    ]
+  },
+  "vm_count": 48,
+  "total_ticks": 288,
+  "splits": {
+    "train_ticks": [
+      0,
+      0
+    ],
+    "val_ticks": [
+      0,
+      0
+    ],
+    "test_ticks": [
+      12,
+      287
+    ],
+    "train_samples": 0,
+    "val_samples": 0,
+    "test_samples": 13248
+  },
+  "causal_preprocessing": {
+    "missing_raw_observations": 0,
+    "forward_filled_inputs": 0
+  },
+  "scaler": {
+    "type": "frozen_from_stage1_train",
+    "offset": 0.0,
+    "scale": 0.98
+  },
+  "model": {
+    "type": "frozen_numpy_lstm_residual",
+    "lookback": 12,
+    "hidden_size": 16,
+    "epochs": 0,
+    "best_epoch": 0,
+    "seed": 2026,
+    "checkpoint": "results_improved/lstm.npz"
+  },
+  "evaluation": {
+    "test_samples": 13248,
+    "test_ticks_count": 276,
+    "lstm": {
+      "mae": 0.03683418306707641,
+      "mse": 0.006055345610664019,
+      "rmse": 0.0778161012301697,
+      "mae_pct_points": 3.683418306707641,
+      "rmse_pct_points": 7.7816101230169705
+    },
+    "persistence": {
+      "mae": 0.04665307971014493,
+      "mse": 0.010815791062801932,
+      "rmse": 0.1039989954893889,
+      "mae_pct_points": 4.665307971014493,
+      "rmse_pct_points": 10.39989954893889
+    }
+  },
+  "bridge_csv": "results_stage2/forecast.csv",
+  "bridge_csv_sha256": "e908029e33e60459b0adfeb6470eb0ffb590db28ca5cd1681aa4c6111404ef30"
+}

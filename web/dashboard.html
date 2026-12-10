@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForeCastVM | Stage 1 Workload Forecasting &amp; Proactive VM Allocation</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d9e1eb;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f4c81;
+      --accent-soft: #e6f0fa;
+      --lstm: #0284c7;
+      --pers: #d97706;
+      --actual: #0f172a;
+      --ff: #64748b;
+      --mbfd: #9333ea;
+      --pred: #059669;
+      --pred-pers: #dc2626;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --good-bg: #ecfdf5;
+      --good-text: #065f46;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .boundary-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      color: var(--text);
+    }
+
+    .card-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button:hover { background: #edf2f7; }
+    button:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-download {
+      background: var(--accent-soft);
+      border-color: #b6d4f0;
+      color: var(--accent);
+    }
+    .btn-download:hover { background: #d4e7f9; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.chart {
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 760px;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      font-family: var(--sans);
+      font-weight: 600;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td.best-cell {
+      background: var(--good-bg);
+      color: var(--good-text);
+      font-weight: 700;
+    }
+
+    .meta-footer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .empty-state {
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>ForeCastVM — Stage 1 Experiment Dashboard</h1>
+          <p class="subtitle">AI-Based Workload Forecasting (NumPy LSTM) &amp; Proactive VM Allocation (CloudSim Plus 6.4.3)</p>
+        </div>
+        <div class="controls" aria-label="Download verified CSV exports">
+          <button type="button" class="btn-download" id="dl-forecast">Download Forecast CSV</button>
+          <button type="button" class="btn-download" id="dl-metrics">Download Metrics CSV</button>
+          <button type="button" class="btn-download" id="dl-decisions">Download Decisions CSV</button>
+        </div>
+      </div>
+      <div class="badge-row" id="header-badges"></div>
+    </header>
+
+    <div class="boundary-banner" role="note">
+      <strong>Stage 1 Modeling Boundaries:</strong>
+      Independent 300-second snapshot replay (no carried queues across slots).
+      <strong>Logical migrations</strong> represent adjacent-slot placement changes (+15 s delay, +0.002 kWh modeled overhead) — not live CloudSim VM migrations.
+      Energy values are <strong>modeled kWh</strong> from the configured host power curves, not physical hardware measurements.
+    </div>
+
+    <div id="app-root">
+      <div class="section empty-state" id="empty-state">
+        No verified experiment payload embedded. Run <code>python run.py</code> or <code>python report.py</code> to generate <code>results/dashboard.html</code>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DATA = /*__FORECASTVM_DATA__*/null;
+      if (!DATA) {
+        window.ForeCastVM = { data: null };
+        return;
+      }
+
+      let currentScenario = DATA.scenarios.natural ? "natural" : Object.keys(DATA.scenarios)[0];
+
+      const POLICY_LABELS = {
+        FIRST_FIT: "First Fit",
+        MBFD: "MBFD-style",
+        PREDICTIVE: "Predictive (LSTM)",
+        PREDICTIVE_PERSISTENCE: "Predictive (Last Reading)",
+        PREDICTIVE_DA: "Predictive (LSTM + DA)"
+      };
+
+      const POLICY_COLORS = {
+        FIRST_FIT: "#64748b",
+        MBFD: "#9333ea",
+        PREDICTIVE: "#059669",
+        PREDICTIVE_PERSISTENCE: "#dc2626",
+        PREDICTIVE_DA: "#0891b2"
+      };
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function triggerCsvDownload(filename, csvText) {
+        const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return { filename, bytes: csvText.length };
+      }
+
+      function getDownloadPayload(kind, scenarioName) {
+        const scen = scenarioName || currentScenario;
+        if (kind === "forecast") {
+          return { filename: "forecast.csv", csv: DATA.forecast.forecast_csv };
+        }
+        if (kind === "metrics") {
+          return {
+            filename: `${scen}_metrics.csv`,
+            csv: DATA.scenarios[scen].csv_exports.metrics_csv
+          };
+        }
+        if (kind === "decisions") {
+          return {
+            filename: `${scen}_decisions.csv`,
+            csv: DATA.scenarios[scen].csv_exports.decisions_csv
+          };
+        }
+        throw new Error(`Unknown export kind: ${kind}`);
+      }
+
+      function buildLineChartSvg(title, seriesList, yLabel, xTicks, yFormatter) {
+        const width = 920;
+        const height = 260;
+        const padL = 56;
+        const padR = 20;
+        const padT = 18;
+        const padB = 34;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+
+        const allVals = [];
+        seriesList.forEach(s => s.values.forEach(v => allVals.push(v)));
+        let yMin = Math.min(0, ...allVals);
+        let yMax = Math.max(...allVals);
+        if (yMax <= yMin) yMax = yMin + 1;
+        const yPad = (yMax - yMin) * 0.08;
+        yMax += yPad;
+        if (yMin < 0) yMin -= yPad;
+
+        const n = xTicks.length;
+        const xPos = i => padL + (n <= 1 ? 0 : (i / (n - 1)) * plotW);
+        const yPos = v => padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+        let gridSvg = "";
+        for (let g = 0; g <= 4; g++) {
+          const val = yMin + (g / 4) * (yMax - yMin);
+          const y = yPos(val).toFixed(1);
+          gridSvg += `<line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+          gridSvg += `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="11" fill="#475569" font-family="monospace">${esc(yFormatter(val))}</text>`;
+        }
+
+        const labelStep = Math.max(1, Math.floor(n / 8));
+        let xAxisSvg = "";
+        xTicks.forEach((t, idx) => {
+          if (idx % labelStep === 0 || idx === n - 1) {
+            const x = xPos(idx).toFixed(1);
+            xAxisSvg += `<text x="${x}" y="${height - 10}" text-anchor="middle" font-size="11" fill="#475569" font-family="monospace">${esc(t)}</text>`;
+          }
+        });
+
+        let pathsSvg = "";
+        seriesList.forEach(s => {
+          const pts = s.values.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+          pathsSvg += `<polyline fill="none" stroke="${esc(s.color)}" stroke-width="${s.width || 2}" stroke-dasharray="${s.dash || ""}" points="${pts}" />`;
+        });
+
+        return `
+          <svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
+            <title>${esc(title)}</title>
+            ${gridSvg}
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${width - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1" />
+            <text x="14" y="${padT + plotH / 2}" transform="rotate(-90 14 ${padT + plotH / 2})" text-anchor="middle" font-size="11" fill="#475569">${esc(yLabel)}</text>
+            ${xAxisSvg}
+            ${pathsSvg}
+          </svg>
+        `;
+      }
+
+      function renderHeaderBadges() {
+        const f = DATA.forecast;
+        const ds = f.dataset_manifest || {};
+        const badges = [
+          `Dataset: ${ds.dataset || "Trace"} (${f.vm_count} VMs, ${f.total_ticks} ticks)`,
+          ds.source_commit ? `Commit: ${ds.source_commit.slice(0, 10)}` : null,
+          `Splits: train ${f.splits.train_ticks[0]}–${f.splits.train_ticks[1]} | val ${f.splits.val_ticks[0]}–${f.splits.val_ticks[1]} | test ${f.splits.test_ticks[0]}–${f.splits.test_ticks[1]}`,
+          `LSTM(h=${f.model.hidden_size}, L=${f.model.lookback}, epoch=${f.model.best_epoch}/${f.model.epochs}, seed=${f.model.seed})`,
+          `Simulator: ${DATA.scenarios[currentScenario].simulation.simulator_version}`
+        ].filter(Boolean);
+        document.getElementById("header-badges").innerHTML = badges
+          .map(b => `<span class="badge">${esc(b)}</span>`)
+          .join("");
+      }
+
+      function renderApp() {
+        renderHeaderBadges();
+        const ev = DATA.forecast.evaluation;
+        const lstm = ev.lstm;
+        const pers = ev.persistence;
+        const maeDelta = pers.mae_pct_points - lstm.mae_pct_points;
+
+        const scen = DATA.scenarios[currentScenario];
+        const sim = scen.simulation;
+        const metrics = scen.metrics;
+
+        const minEnergy = Math.min(...metrics.map(m => m.modeled_energy_kwh));
+        const minMiss = Math.min(...metrics.map(m => m.sla_miss_rate_pct));
+
+        const cpuSeries = DATA.forecast.aggregate_series;
+        const cpuChartHtml = buildLineChartSvg(
+          "Actual vs LSTM vs Persistence mean CPU across test ticks",
+          [
+            { name: "Actual CPU", color: "#0f172a", width: 2.2, values: cpuSeries.map(d => d.actual_pct) },
+            { name: "LSTM Forecast", color: "#0284c7", width: 2.0, values: cpuSeries.map(d => d.lstm_pct) },
+            { name: "Persistence (t-1)", color: "#d97706", width: 1.8, dash: "5,4", values: cpuSeries.map(d => d.persistence_pct) }
+          ],
+          "Mean CPU (%)",
+          cpuSeries.map(d => d.tick),
+          v => `${v.toFixed(1)}%`
+        );
+
+        const activePolicies = metrics.map(m => m.policy);
+        const ticks = Array.from(new Set(scen.timeline.map(r => r.tick))).sort((a, b) => a - b);
+        const energySeriesList = activePolicies.map(pol => {
+          const rowsByTick = new Map(scen.timeline.filter(r => r.policy === pol).map(r => [r.tick, r.energy_kwh]));
+          return {
+            name: POLICY_LABELS[pol] || pol,
+            color: POLICY_COLORS[pol] || "#334155",
+            width: (pol === "PREDICTIVE" || pol === "PREDICTIVE_DA") ? 2.4 : 1.8,
+            values: ticks.map(t => rowsByTick.get(t) ?? 0)
+          };
+        });
+        const energyChartHtml = buildLineChartSvg(
+          `Modeled interval energy timeline (${currentScenario})`,
+          energySeriesList,
+          "Interval kWh",
+          ticks,
+          v => v.toFixed(3)
+        );
+
+        const scenButtons = Object.keys(DATA.scenarios)
+          .map(name => {
+            const mult = DATA.scenarios[name].simulation.stress_multiplier;
+            const label = `${name.charAt(0).toUpperCase() + name.slice(1)} (${mult}×)`;
+            const pressed = name === currentScenario ? "true" : "false";
+            return `<button type="button" class="scen-btn" data-scenario="${esc(name)}" aria-pressed="${pressed}">${esc(label)}</button>`;
+          })
+          .join("");
+
+        const tableRows = metrics
+          .map(m => {
+            const eClass = Math.abs(m.modeled_energy_kwh - minEnergy) < 1e-9 ? ' class="best-cell"' : "";
+            const sClass = Math.abs(m.sla_miss_rate_pct - minMiss) < 1e-9 ? ' class="best-cell"' : "";
+            return `
+              <tr>
+                <td>${esc(POLICY_LABELS[m.policy] || m.policy)}</td>
+                <td${eClass}>${m.modeled_energy_kwh.toFixed(3)}</td>
+                <td${sClass}>${m.sla_miss_rate_pct.toFixed(2)}%</td>
+                <td>${m.logical_migrations}</td>
+                <td>${m.overloaded_host_ticks}</td>
+                <td>${m.active_cpu_utilization_pct.toFixed(2)}%</td>
+                <td>${m.active_host_share_pct.toFixed(2)}%</td>
+                <td>${m.mean_response_sec.toFixed(2)}</td>
+                <td>${m.on_time_throughput_per_hr.toFixed(2)}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        const w = sim.weights;
+        document.getElementById("app-root").innerHTML = `
+          <div class="grid-cards" aria-label="Forecast evaluation summary">
+            <div class="card">
+              <div class="card-label">LSTM Test MAE</div>
+              <div class="card-value">${lstm.mae_pct_points.toFixed(2)} pp</div>
+              <div class="card-note">RMSE ${lstm.rmse_pct_points.toFixed(2)} pp (${ev.test_samples} forecasts)</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Persistence Test MAE</div>
+              <div class="card-value">${pers.mae_pct_points.toFixed(2)} pp</div>
+              <div class="card-note">RMSE ${pers.rmse_pct_points.toFixed(2)} pp (t−1 baseline)</div>
+            </div>
+            <div class="card">
+              <div class="card-label">MAE Improvement vs Persistence</div>
+              <div class="card-value">${maeDelta >= 0 ? "+" : ""}${maeDelta.toFixed(2)} pp</div>
+              <div class="card-note">Percentage points on held-out ticks</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Active Scenario</div>
+              <div class="card-value">${esc(currentScenario.toUpperCase())} (${sim.stress_multiplier}×)</div>
+              <div class="card-note">${metrics[0] ? metrics[0].submitted_positive_jobs : 0} positive-work jobs / ${sim.tick_count} ticks</div>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="cpu-chart-title">
+            <div class="section-head">
+              <h2 id="cpu-chart-title">Test Split Aggregate CPU: Actual vs LSTM vs Persistence</h2>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:#0f172a"></span>Actual Mean CPU</span>
+              <span class="legend-item"><span class="swatch" style="background:#0284c7"></span>LSTM Forecast</span>
+              <span class="legend-item"><span class="swatch" style="background:#d97706"></span>Persistence (t−1)</span>
+            </div>
+            <div class="chart-wrap">${cpuChartHtml}</div>
+          </section>
+
+          <section class="section" aria-labelledby="policy-table-title">
+            <div class="section-head">
+              <h2 id="policy-table-title">Scheduler Policy Comparison — ${esc(currentScenario)} (${sim.stress_multiplier}× demand)</h2>
+              <div class="controls" role="group" aria-label="Scenario selector">${scenButtons}</div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Policy</th>
+                    <th>Modeled Energy (kWh)</th>
+                    <th>SLA Miss Rate (%)</th>
+                    <th>Logical Migrations (not live)</th>
+                    <th>Overloaded Host-Ticks</th>
+                    <th>Active CPU Util (%)</th>
+                    <th>Active Host Share (%)</th>
+                    <th>Mean Response (s)</th>
+                    <th>On-Time Throughput (/hr)</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRows}</tbody>
+              </table>
+            </div>
+            <div class="meta-footer">
+              Weights: energy=${w.energy}, migration=${w.migration}, sla_risk=${w.sla_risk}, utilization=${w.utilization} |
+              Hysteresis=${sim.hysteresis_threshold ?? 0} |
+              Step=${sim.step_seconds}s | Total decision rows=${metrics.reduce((a, b) => a + b.total_decision_rows, 0)}
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="energy-chart-title">
+            <div class="section-head">
+              <h2 id="energy-chart-title">Modeled Energy Timeline per Tick (${esc(currentScenario)})</h2>
+            </div>
+            <div class="legend">
+              ${activePolicies.map(pol =>
+                `<span class="legend-item"><span class="swatch" style="background:${POLICY_COLORS[pol] || "#334155"}"></span>${esc(POLICY_LABELS[pol] || pol)}</span>`
+              ).join("")}
+            </div>
+            <div class="chart-wrap">${energyChartHtml}</div>
+          </section>
+        `;
+
+        document.querySelectorAll(".scen-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentScenario = btn.getAttribute("data-scenario");
+            renderApp();
+          });
+        });
+      }
+
+      document.getElementById("dl-forecast").addEventListener("click", () => {
+        const p = getDownloadPayload("forecast");
+        triggerCsvDownload(p.filename, p.csv);
+      });
+      document.getElementById("dl-metrics").addEventListener("click", () => {
+        const p = getDownloadPayload("metrics", currentScenario);
+        triggerCsvDownload(p.filename, p.csv);
+      });
+      document.getElementById("dl-decisions").addEventListener("click", () => {
+        const p = getDownloadPayload("decisions", currentScenario);
+        triggerCsvDownload(p.filename, p.csv);
+      });
+
+      window.ForeCastVM = {
+        data: DATA,
+        getScenario: () => currentScenario,
+        setScenario: (name) => {
+          if (!DATA.scenarios[name]) throw new Error(`Unknown scenario: ${name}`);
+          currentScenario = name;
+          renderApp();
+        },
+        getDownloadPayload
+      };
+
+      renderApp();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+policy,modeled_energy_kwh,sla_miss_rate_pct,logical_migrations,overloaded_host_ticks,active_cpu_utilization_pct,active_host_share_pct,mean_response_sec,on_time_throughput_per_hr,submitted_positive_jobs,on_time_jobs,total_decision_rows
+FIRST_FIT,3.917333,27.764924,0,208,100.000000,50.000000,222.616542,360.230769,2161,1561,2496
+MBFD,10.109201,17.399352,1801,211,87.914485,93.269231,149.501674,411.923077,2161,1785,2496
+PREDICTIVE,6.894285,17.538177,370,252,90.968661,87.500000,147.511055,411.230769,2161,1782,2496
+PREDICTIVE_PERSISTENCE,8.656339,18.232300,1322,235,90.607869,85.336538,157.657684,407.769231,2161,1767,2496

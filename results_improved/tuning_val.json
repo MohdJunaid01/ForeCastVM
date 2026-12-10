@@ -1,0 +1,193 @@
+{
+  "split_used": "validation_only_no_test_leakage",
+  "variant": "residual",
+  "best_candidate": {
+    "weights": [
+      0.35,
+      0.35,
+      1.8,
+      0.0
+    ],
+    "hysteresis": 0.8
+  },
+  "best_validation_metrics": {
+    "natural": {
+      "energy": 3.497692,
+      "sla_miss": 1.502253,
+      "migrations": 0.0
+    },
+    "stress": {
+      "energy": 6.664223,
+      "sla_miss": 19.028543,
+      "migrations": 20.0
+    }
+  },
+  "baseline_validation_metrics": {
+    "natural": {
+      "energy": 4.099597,
+      "sla_miss": 2.453681,
+      "migrations": 337.0
+    },
+    "stress": {
+      "energy": 7.451601,
+      "sla_miss": 20.330496,
+      "migrations": 480.0
+    }
+  },
+  "trials": [
+    {
+      "candidate": {
+        "weights": [
+          0.45,
+          0.15,
+          1.4,
+          0.1
+        ],
+        "hysteresis": 0.0
+      },
+      "natural": {
+        "energy": 4.099597,
+        "sla_miss": 2.453681,
+        "migrations": 337.0
+      },
+      "stress": {
+        "energy": 7.451601,
+        "sla_miss": 20.330496,
+        "migrations": 480.0
+      },
+      "val_objective": 0.7
+    },
+    {
+      "candidate": {
+        "weights": [
+          0.45,
+          0.15,
+          1.4,
+          0.1
+        ],
+        "hysteresis": 0.75
+      },
+      "natural": {
+        "energy": 3.513883,
+        "sla_miss": 1.952929,
+        "migrations": 17.0
+      },
+      "stress": {
+        "energy": 6.786246,
+        "sla_miss": 19.479219,
+        "migrations": 111.0
+      },
+      "val_objective": 0.475528576626759
+    },
+    {
+      "candidate": {
+        "weights": [
+          0.45,
+          0.15,
+          1.4,
+          0.1
+        ],
+        "hysteresis": 0.8
+      },
+      "natural": {
+        "energy": 3.513883,
+        "sla_miss": 1.952929,
+        "migrations": 17.0
+      },
+      "stress": {
+        "energy": 6.786246,
+        "sla_miss": 19.479219,
+        "migrations": 111.0
+      },
+      "val_objective": 0.475528576626759
+    },
+    {
+      "candidate": {
+        "weights": [
+          0.45,
+          0.15,
+          1.4,
+          0.1
+        ],
+        "hysteresis": 0.85
+      },
+      "natural": {
+        "energy": 3.513883,
+        "sla_miss": 1.952929,
+        "migrations": 17.0
+      },
+      "stress": {
+        "energy": 6.786246,
+        "sla_miss": 19.479219,
+        "migrations": 111.0
+      },
+      "val_objective": 0.475528576626759
+    },
+    {
+      "candidate": {
+        "weights": [
+          0.45,
+          0.35,
+          1.6,
+          0.05
+        ],
+        "hysteresis": 0.8
+      },
+      "natural": {
+        "energy": 3.456981,
+        "sla_miss": 2.403605,
+        "migrations": 5.0
+      },
+      "stress": {
+        "energy": 6.639801,
+        "sla_miss": 19.679519,
+        "migrations": 39.0
+      },
+      "val_objective": 0.547417523058995
+    },
+    {
+      "candidate": {
+        "weights": [
+          0.35,
+          0.35,
+          1.8,
+          0.0
+        ],
+        "hysteresis": 0.8
+      },
+      "natural": {
+        "energy": 3.497692,
+        "sla_miss": 1.502253,
+        "migrations": 0.0
+      },
+      "stress": {
+        "energy": 6.664223,
+        "sla_miss": 19.028543,
+        "migrations": 20.0
+      },
+      "val_objective": 0.36475940973207327
+    },
+    {
+      "candidate": {
+        "weights": [
+          0.55,
+          0.25,
+          1.4,
+          0.05
+        ],
+        "hysteresis": 0.75
+      },
+      "natural": {
+        "energy": 3.490863,
+        "sla_miss": 2.203305,
+        "migrations": 15.0
+      },
+      "stress": {
+        "energy": 6.089762,
+        "sla_miss": 20.580871,
+        "migrations": 63.0
+      },
+      "val_objective": 0.5665381268182594
+    }
+  ]
+}
